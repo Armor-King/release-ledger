@@ -1,5 +1,7 @@
 # Release Ledger
 
+[![Tests](https://github.com/Armor-King/release-ledger/actions/workflows/tests.yml/badge.svg)](https://github.com/Armor-King/release-ledger/actions/workflows/tests.yml) · [MIT](LICENSE) · [Changes](CHANGELOG.md)
+
 **Should a passing retry erase a failed payment test?** Release Ledger preserves the first failure, evaluates a versioned policy and writes a Markdown decision or JSON audit record. A passing retry can clear a failure only under a named, unexpired exception.
 
 ## Combined release gate
