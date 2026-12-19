@@ -13,3 +13,16 @@ jobs:
       - run: python -m unittest -v
       - name: Check the sample release
         run: python ledger.py examples/policy.json examples/clean.xml >> "$GITHUB_STEP_SUMMARY"
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: bash verify.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel
+          path: dist/*.whl
