@@ -3,3 +3,11 @@ __pycache__/
 .venv/
 .pytest_cache/
 .DS_Store
+.hypothesis/
+*.egg-info/
+build/
+dist/
+.coverage
+.ruff_cache/
+mutants/
+.mypy_cache/

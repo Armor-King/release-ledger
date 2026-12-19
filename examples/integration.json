@@ -1,0 +1,4 @@
+{
+ "tests":{"version":1,"required":["test_contract.Transfers::test_idempotency","test_contract.Transfers::test_bounds","test_contract.Transfers::test_health"],"exceptions":[]},
+ "performance":{"min_requests":150,"max_p99_ms":250,"max_errors_pct":0.1,"review_regression_pct":30}
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "file": "gate.py",
+    "before": "p99 >= limits",
+    "after": "p99>limits",
+    "killed": true
+  },
+  {
+    "file": "gate.py",
+    "before": "100 * errors / total >=",
+    "after": "100*errors/total>",
+    "killed": true
+  },
+  {
+    "file": "gate.py",
+    "before": "total < limits",
+    "after": "total>limits",
+    "killed": true
+  },
+  {
+    "file": "gate.py",
+    "before": "if not accepted or",
+    "after": "if not accepted and",
+    "killed": true
+  },
+  {
+    "file": "gate.py",
+    "before": "total != accepted + errors",
+    "after": "False",
+    "killed": true
+  },
+  {
+    "file": "ledger.py",
+    "before": "states[-1] != \"pass\"",
+    "after": "False",
+    "killed": true
+  },
+  {
+    "file": "ledger.py",
+    "before": "<= today",
+    "after": "< today",
+    "killed": true
+  },
+  {
+    "file": "ledger.py",
+    "before": "elif \"error\" in states",
+    "after": "elif False",
+    "killed": true
+  },
+  {
+    "file": "evidence.py",
+    "before": "states = normal + retries",
+    "after": "states=[\"pass\"]",
+    "killed": true
+  },
+  {
+    "file": "evidence.py",
+    "before": "states = retries + [\"pass\"]",
+    "after": "states=[\"pass\"]",
+    "killed": true
+  }
+]

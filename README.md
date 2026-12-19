@@ -2,6 +2,18 @@
 
 **Should a passing retry erase a failed payment test?** Release Ledger preserves the first failure, evaluates a versioned policy and writes a Markdown decision or JSON audit record. A passing retry can clear a failure only under a named, unexpired exception.
 
+## Combined release gate
+
+Combine JUnit from [ShardPlan](https://github.com/Armor-King/shardplan) with measured HTTP outcomes from [Capacity Lab](https://github.com/Armor-King/capacity-lab). The integrated policy blocks on missing required tests, an insufficient sample, error budget or p99 violations. A relative regression or an approved test waiver routes to human review. Only ALLOW exits zero.
+
+```sh
+python gate.py examples/integration.json metrics.json suite.xml --baseline-ms 40
+```
+
+Generate the two inputs with Capacity Lab's pipeline.sh. [Approval API and failure analysis](docs/decisions.md) · [Checks adapter](docs/ci.md) · [Ten targeted mutations](results/mutations.json)
+
+Run `python -m pip install '.[api]' -r dev.txt` then `make check`, `python -m pytest properties.py`, `python mutation.py` and `bash postgres-test.sh`. The final test requires Docker. Mutation results cover ten hand-picked changes to gate logic. They are not a repository-wide mutation score.
+
 ## Try four release decisions
 
 Python 3.12+ with no external dependencies. Run from the repository root. The third and fourth commands deliberately return exit code 1.
@@ -40,17 +52,17 @@ Use one full report followed by chronological retry reports. Each test needs a u
 
 Exit codes are 0 for allow, 1 for block and 2 for recognized invalid inputs. Treat every nonzero exit as a failed gate. Use the UTC default in CI. Reserve `--as-of` for historical replay. JSON includes hashes of the normalized policy and ordered report bytes for later comparison.
 
-[Example workflow](.github/workflows/tests.yml) runs the gate on a fixture. For deployment, make the job required, use a protected policy revision, restrict policy edits to reviewers, and retain the JSON record with the build. The CLI cannot authenticate the report producer or enforce reviewer identity. Use trusted, unnamespaced JUnit XML with standard failure, error and skipped child elements. Export retries separately. Vendor-specific retry tags and suite totals are ignored.
+[Example workflow](.github/workflows/tests.yml) runs the gate on a fixture. For deployment, make the job required, use a protected policy revision, restrict policy edits to reviewers, and retain the JSON record with the build. The CLI cannot authenticate the report producer or enforce reviewer identity. Use trusted, unnamespaced JUnit XML with standard failure, error and skipped child elements. Export retries separately. The normalizer recognizes Surefire flakyFailure, flakyError, rerunFailure and rerunError. Unknown outcome tags and inconsistent test, failure or error totals invalidate the input.
 
 ## Benchmark
 
-One hundred timed evaluations at each size on macOS 26.5.1, arm64, Python 3.15.2. Each size covers five labeled scenarios with 20 repetitions after one warmup per scenario.
+One hundred timed evaluations at each size on macOS 26.5.1, arm64, Python 3.12.13. Each size covers five labeled scenarios with 20 repetitions after one warmup per scenario.
 
 | Cases | Median ms | p95 ms | False blocks | Missed blocks |
 |---:|---:|---:|---:|---:|
-| 100 | 0.156 | 0.454 | 0 | 0 |
-| 1000 | 1.528 | 2.929 | 0 | 0 |
-| 10000 | 17.493 | 42.913 | 0 | 0 |
+| 100 | 0.207 | 0.224 | 0 | 0 |
+| 1000 | 2.052 | 3.152 | 0 | 0 |
+| 10000 | 20.897 | 22.358 | 0 | 0 |
 
 [Raw observations](results/runs.csv) · [Scenario generator](benchmark.py) · [Decision tests](test_ledger.py)
 
