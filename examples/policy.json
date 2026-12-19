@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "required": ["payments::settle"],
+  "exceptions": [
+    {"test":"ui::receipt","owner":"web-team","reason":"Waiting for stable clock fixture, issue 42","expires":"2027-01-01"}
+  ]
+}
